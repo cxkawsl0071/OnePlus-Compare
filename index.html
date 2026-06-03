@@ -80,8 +80,9 @@ header p{color:#a1a1a6;margin-top:6px;font-size:15px}
 .modal .spec-label{font-size:12px;color:var(--muted)}
 .modal .spec-value{font-size:15px;font-weight:500}
 footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px}
-@media(max-width:768px){.phone-grid{grid-template-columns:1fr 1fr}.compare-table{font-size:12px}.compare-table .label-cell{width:80px;font-size:11px}.compare-table th,.compare-table td{padding:8px 10px}}
-@media(max-width:480px){.phone-grid{grid-template-columns:1fr}header h1{font-size:26px}.controls{padding:12px}.search-select{min-width:120px}}
+@media(max-width:768px){.phone-grid{grid-template-columns:1fr 1fr;gap:10px}.phone-card{padding:14px}.phone-card h3{font-size:15px}.phone-card .spec-row{font-size:12px}.specs-btn{font-size:11px;padding:5px 12px;width:100%;text-align:center}.controls{gap:8px;padding:12px}.controls label{font-size:11px}}
+@media(max-width:640px){.controls{flex-direction:column;align-items:stretch;gap:6px}.controls label{display:none}.search-select{min-width:0;width:100%}.ss-input{font-size:16px}.search-box{width:100%;min-width:0;font-size:16px}.vs-badge{text-align:center;padding:2px 0}.btn-compare{width:100%;padding:12px 28px;font-size:15px}.clear-btn{width:100%;padding:10px 16px;text-align:center}.filter-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.filter-tab{flex-shrink:0;font-size:12px;padding:5px 12px}.phone-grid{grid-template-columns:1fr;gap:10px}.phone-card{padding:14px}.phone-card h3{font-size:16px}.phone-card .badge{font-size:10px;padding:2px 8px}.phone-card .spec-row{padding:4px 0;font-size:13px}.specs-btn{width:100%;text-align:center;padding:8px;margin-top:10px;font-size:13px}.compare-table{font-size:12px;display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.compare-table th,.compare-table td{padding:8px 10px;font-size:12px}.compare-table .label-cell{width:70px;min-width:70px;font-size:11px}.count-info{font-size:12px}.modal .spec-grid{grid-template-columns:1fr}.modal-content{padding:20px;width:95%}.modal h2{font-size:18px}}
+@media(max-width:380px){header h1{font-size:22px}header p{font-size:13px}header{padding:28px 16px 24px}.container{padding:16px 10px}.phone-card .spec-row{flex-direction:column;gap:2px}.phone-card .spec-value{text-align:left}}
 </style>
 </head>
 <body>
@@ -206,14 +207,17 @@ function createSearchSelect(side){
   var input=document.getElementById('ssInput'+side),dropdown=document.getElementById('ssDropdown'+side);
   var isOpen=false,filterText='',highlightedIdx=-1;
   function getResults(q){
-    var t=q.toLowerCase().trim();
+    var t=q.toLowerCase().replace(/\s/g,'');
     if(!t)return PHONES.slice(0,50);
-    return PHONES.filter(function(p){return(p.model+' '+p.en+' '+p.soc+' '+p.series).toLowerCase().indexOf(t)!==-1}).slice(0,80);
+    return PHONES.filter(function(p){return(p.model+' '+p.en+' '+p.soc+' '+p.series).toLowerCase().replace(/\s/g,'').indexOf(t)!==-1}).slice(0,80);
   }
   function hl(txt,q){
     if(!q.trim())return txt;
-    var i=txt.toLowerCase().indexOf(q.trim().toLowerCase());
-    return i===-1?txt:txt.slice(0,i)+'<em>'+txt.slice(i,i+q.trim().length)+'</em>'+txt.slice(i+q.trim().length);
+    var cq=q.trim().toLowerCase().replace(/\s/g,''),ct=txt.toLowerCase().replace(/\s/g,''),i=ct.indexOf(cq);
+    if(i===-1)return txt;
+    var oi=0,ci=0;while(ci<i){if(txt[oi]!==' ')ci++;oi++}
+    var ml=0,qc=0;while(qc<cq.length&&oi+ml<txt.length){if(txt[oi+ml]!==' ')qc++;ml++}
+    return txt.slice(0,oi)+'<em>'+txt.slice(oi,oi+ml)+'</em>'+txt.slice(oi+ml);
   }
   function render(){
     if(!isOpen){dropdown.classList.remove('open');dropdown.innerHTML='';return}
@@ -264,10 +268,10 @@ function setFilter(s){
   renderGrid();
 }
 function getFiltered(){
-  var q=document.getElementById('search').value.toLowerCase();
+  var q=document.getElementById('search').value.toLowerCase().replace(/\s/g,'');
   return PHONES.filter(function(p){
     if(currentFilter&&getSeries(p)!==currentFilter)return false;
-    if(q){var t=(p.model+p.en+p.soc+p.series).toLowerCase();if(t.indexOf(q)===-1)return false}
+    if(q){var t=(p.model+p.en+p.soc+p.series).toLowerCase().replace(/\s/g,'');if(t.indexOf(q)===-1)return false}
     return true;
   });
 }
