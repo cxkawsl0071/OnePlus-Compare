@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一加手机对比站 — OnePlus Specs & Compare</title>
+<style>
+:root{--red:#eb0028;--bg:#f5f5f7;--card:#ffffff;--text:#1d1d1f;--muted:#86868b;--border:#d2d2d7;--radius:14px;--shadow:0 2px 12px rgba(0,0,0,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1d1d1f 0%,#2d2d2f 100%);color:#fff;padding:40px 24px 32px;text-align:center}
+header h1{font-size:32px;font-weight:700;letter-spacing:-.5px}
+header h1 span{color:var(--red)}
+header p{color:#a1a1a6;margin-top:6px;font-size:15px}
+.container{max-width:1400px;margin:0 auto;padding:24px 16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:24px}
+.controls label{font-size:13px;font-weight:600;color:var(--muted)}
+.search-select{flex:1;min-width:180px;position:relative}
+.ss-input{width:100%;padding:8px 12px;padding-right:28px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ss-input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(235,0,40,.12)}
+.ss-input.has-value{background-color:#fff8f8;border-color:var(--red);font-weight:500}
+.ss-dropdown{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:320px;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:50}
+.ss-dropdown.open{display:block}
+.ss-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer;transition:background .1s;border-bottom:1px solid #f3f3f3}
+.ss-item:last-child{border-bottom:none}
+.ss-item:hover,.ss-item.highlighted{background:#f5f5f7}
+.ss-item .ss-name{font-size:14px;font-weight:500}
+.ss-item .ss-name em{color:var(--red);font-style:normal;font-weight:600}
+.ss-item .ss-meta{font-size:11px;color:var(--muted);white-space:nowrap;margin-left:8px}
+.ss-item .ss-series{display:inline-block;font-size:10px;background:#f0f0f0;padding:1px 8px;border-radius:8px;color:var(--muted);margin-left:6px}
+.ss-no-result{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+.ss-dropdown::-webkit-scrollbar{width:5px}
+.ss-dropdown::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.search-box{flex:1;min-width:180px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff}
+.search-box:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(235,0,40,.12)}
+.btn-compare{background:var(--red);color:#fff;border:none;padding:10px 28px;border-radius:24px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;white-space:nowrap}
+.btn-compare:hover{opacity:.85}
+.btn-compare:disabled{opacity:.4;cursor:not-allowed}
+.vs-badge{color:var(--muted);font-weight:700;font-size:13px;padding:0 4px}
+.clear-btn{background:none;border:1px solid var(--border);color:var(--text);padding:6px 16px;border-radius:16px;cursor:pointer;font-size:13px}
+.clear-btn:hover{background:#f0f0f0}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.filter-tab{padding:5px 14px;border-radius:14px;border:1px solid var(--border);background:var(--card);font-size:13px;cursor:pointer;transition:all .15s;user-select:none}
+.filter-tab:hover{border-color:var(--red);color:var(--red)}
+.filter-tab.active{background:var(--red);color:#fff;border-color:var(--red)}
+.count-info{font-size:13px;color:var(--muted);margin-bottom:12px}
+.phone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:4px}
+.phone-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2px solid transparent;position:relative}
+.phone-card:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.phone-card.selected{border-color:var(--red)}
+.phone-card .badge{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:2px 10px;border-radius:10px}
+.phone-card h3{font-size:17px;font-weight:600;margin-bottom:2px}
+.phone-card .series-tag{font-size:11px;color:var(--muted);margin-bottom:10px}
+.phone-card .spec-row{display:flex;justify-content:space-between;padding:3px 0;font-size:13px;border-bottom:1px solid #f0f0f0}
+.phone-card .spec-row:last-child{border:none}
+.phone-card .spec-label{color:var(--muted)}
+.phone-card .spec-value{font-weight:500;text-align:right}
+.specs-btn{display:inline-block;background:none;border:1px solid var(--border);color:var(--text);padding:6px 16px;border-radius:16px;cursor:pointer;font-size:12px;margin-top:8px;transition:background .15s}
+.specs-btn:hover{background:#f0f0f0}
+.compare-panel{display:none;gap:0;margin-top:24px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.compare-panel.active{display:block}
+.compare-table{width:100%;border-collapse:collapse;font-size:14px}
+.compare-table th,.compare-table td{padding:10px 14px;border-bottom:1px solid #e8e8e8;text-align:left}
+.compare-table .label-cell{font-weight:600;color:var(--muted);white-space:nowrap;background:#fafafa;width:130px;text-align:center;font-size:13px}
+.compare-table th{background:#1d1d1f;color:#fff;font-weight:600;font-size:16px;padding:14px;position:sticky;top:0}
+.compare-table th:first-child{background:#2d2d2f;color:#a1a1a6;font-weight:400;font-size:13px}
+.compare-table .diff{background:#fff8f0}
+.diff-indicator{display:none}
+.compare-table tr:hover td{background:#fafafa}
+.compare-table tr:hover .label-cell{background:#f0f0f0}
+.compare-table .diff-row td{background:#fff5f0}
+.modal{display:none;position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-content{background:var(--card);border-radius:var(--radius);max-width:600px;width:90%;max-height:80vh;overflow-y:auto;padding:28px;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;font-size:24px;cursor:pointer;color:var(--muted);background:none;border:none;line-height:1}
+.modal-close:hover{color:var(--text)}
+.modal h2{margin-bottom:16px;font-size:22px}
+.modal .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.modal .spec-item{padding:6px 0;border-bottom:1px solid #f0f0f0}
+.modal .spec-label{font-size:12px;color:var(--muted)}
+.modal .spec-value{font-size:15px;font-weight:500}
+footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px}
+@media(max-width:768px){.phone-grid{grid-template-columns:1fr 1fr;gap:10px}.phone-card{padding:14px}.phone-card h3{font-size:15px}.phone-card .spec-row{font-size:12px}.specs-btn{font-size:11px;padding:5px 12px;width:100%;text-align:center}.controls{gap:8px;padding:12px}.controls label{font-size:11px}}
+@media(max-width:640px){.controls{flex-direction:column;align-items:stretch;gap:6px}.controls label{display:none}.search-select{min-width:0;width:100%}.ss-input{font-size:16px}.search-box{width:100%;min-width:0;font-size:16px}.vs-badge{text-align:center;padding:2px 0}.btn-compare{width:100%;padding:12px 28px;font-size:15px}.clear-btn{width:100%;padding:10px 16px;text-align:center}.filter-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.filter-tab{flex-shrink:0;font-size:12px;padding:5px 12px}.phone-grid{grid-template-columns:1fr;gap:10px}.phone-card{padding:14px}.phone-card h3{font-size:16px}.phone-card .badge{font-size:10px;padding:2px 8px}.phone-card .spec-row{padding:4px 0;font-size:13px}.specs-btn{width:100%;text-align:center;padding:8px;margin-top:10px;font-size:13px}.compare-table{font-size:12px;display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.compare-table th,.compare-table td{padding:8px 10px;font-size:12px}.compare-table .label-cell{width:70px;min-width:70px;font-size:11px}.count-info{font-size:12px}.modal .spec-grid{grid-template-columns:1fr}.modal-content{padding:20px;width:95%}.modal h2{font-size:18px}}
+@media(max-width:380px){header h1{font-size:22px}header p{font-size:13px}header{padding:28px 16px 24px}.container{padding:16px 10px}.phone-card .spec-row{flex-direction:column;gap:2px}.phone-card .spec-value{text-align:left}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>OnePlus</span> 一加手机博物馆</h1>
+  <p>全系列机型参数 · 两两对比 · 从「不将就」到此刻</p>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <label>🔍</label>
+    <input type="text" class="search-box" id="search" placeholder="搜索型号、处理器...">
+    <label>📌 机型 A</label>
+    <div class="search-select" id="ssA">
+      <input type="text" class="ss-input" id="ssInputA" placeholder="搜索机型..." autocomplete="off">
+      <div class="ss-dropdown" id="ssDropdownA"></div>
+    </div>
+    <span class="vs-badge">VS</span>
+    <label>📌 机型 B</label>
+    <div class="search-select" id="ssB">
+      <input type="text" class="ss-input" id="ssInputB" placeholder="搜索机型..." autocomplete="off">
+      <div class="ss-dropdown" id="ssDropdownB"></div>
+    </div>
+    <button class="btn-compare" id="btnCompare" onclick="doCompare()" disabled>对比</button>
+    <button class="clear-btn" onclick="clearCompare()">清除</button>
+  </div>
+  <div class="filter-tabs" id="filterTabs"></div>
+  <div class="count-info" id="countInfo"></div>
+  <div class="phone-grid" id="phoneGrid"></div>
+  <div class="compare-panel" id="comparePanel"></div>
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>数据来源：公开资料整理 · 仅供参考，以官方为准</footer>
+
+<script>
+const PHONES=[
+{id:'op1',model:'一加 1',series:'数字系列',en:'OnePlus One',date:'2014-04',soc:'高通 骁龙 801',cpu:'4核 2.5GHz Krait 400',gpu:'Adreno 330',ram:'3GB LPDDR3',storage:'16/64GB eMMC 5.0',display:'5.5" 1080×1920 IPS LCD',refresh:'60Hz',rear:'1300万 (IMX214)',front:'500万',battery:'3100mAh',charge:'10W',wireless:'—',os:'Android 4.4 (CM 11S / ColorOS)',weight:'160g',dim:'152.9×75.9×8.9mm',material:'砂岩黑/Baby Skin白/竹质'},
+{id:'op2',model:'一加 2',series:'数字系列',en:'OnePlus 2',date:'2015-07',soc:'高通 骁龙 810',cpu:'8核 2.0GHz Cortex-A57+A53',gpu:'Adreno 430',ram:'3/4GB LPDDR4',storage:'16/64GB eMMC 5.0',display:'5.5" 1080×1920 IPS-NEO LCD',refresh:'60Hz',rear:'1300万 (OV13860)',front:'500万',battery:'3300mAh',charge:'10W',wireless:'—',os:'Android 5.1 (氢OS/氧OS)',weight:'175g',dim:'151.8×74.9×9.85mm',material:'砂岩黑/竹质/酸枝'},
+{id:'opx',model:'一加 X',series:'数字系列',en:'OnePlus X',date:'2015-10',soc:'高通 骁龙 801',cpu:'4核 2.3GHz Krait 400',gpu:'Adreno 330',ram:'3GB LPDDR3',storage:'16GB eMMC 5.0',display:'5.0" 1080×1920 AMOLED',refresh:'60Hz',rear:'1300万 (ISX012)',front:'800万',battery:'2525mAh',charge:'10W',wireless:'—',os:'Android 5.1 (氢OS/氧OS)',weight:'138g',dim:'140×69×6.9mm',material:'皓月白/暗夜黑/陶瓷'},
+{id:'op3',model:'一加 3',series:'数字系列',en:'OnePlus 3',date:'2016-06',soc:'高通 骁龙 820',cpu:'4核 2.2GHz Kryo',gpu:'Adreno 530',ram:'6GB LPDDR4',storage:'64GB UFS 2.0',display:'5.5" 1080×1920 Optic AMOLED',refresh:'60Hz',rear:'1600万 (IMX298)',front:'800万',battery:'3000mAh',charge:'20W (Dash)',wireless:'—',os:'Android 6.0 (氢OS/氧OS)',weight:'158g',dim:'152.7×74.7×7.35mm',material:'冰川灰/薄荷金'},
+{id:'op3t',model:'一加 3T',series:'数字系列',en:'OnePlus 3T',date:'2016-11',soc:'高通 骁龙 821',cpu:'4核 2.35GHz Kryo',gpu:'Adreno 530',ram:'6GB LPDDR4',storage:'64/128GB UFS 2.0',display:'5.5" 1080×1920 Optic AMOLED',refresh:'60Hz',rear:'1600万 (IMX298)',front:'1600万',battery:'3400mAh',charge:'20W (Dash)',wireless:'—',os:'Android 6.0 (氢OS/氧OS)',weight:'158g',dim:'152.7×74.7×7.35mm',material:'枪灰色/薄荷金'},
+{id:'op5',model:'一加 5',series:'数字系列',en:'OnePlus 5',date:'2017-06',soc:'高通 骁龙 835',cpu:'8核 2.45GHz Kryo 280',gpu:'Adreno 540',ram:'6/8GB LPDDR4X',storage:'64/128GB UFS 2.1',display:'5.5" 1080×1920 Optic AMOLED',refresh:'60Hz',rear:'1600万+2000万双摄',front:'1600万',battery:'3300mAh',charge:'20W (Dash)',wireless:'—',os:'Android 7.1 (氢OS/氧OS)',weight:'153g',dim:'154.2×74.1×7.25mm',material:'月岩灰/星辰黑/薄荷金'},
+{id:'op5t',model:'一加 5T',series:'数字系列',en:'OnePlus 5T',date:'2017-11',soc:'高通 骁龙 835',cpu:'8核 2.45GHz Kryo 280',gpu:'Adreno 540',ram:'6/8GB LPDDR4X',storage:'64/128GB UFS 2.1',display:'6.01" 1080×2160 Optic AMOLED',refresh:'60Hz',rear:'1600万+2000万双摄',front:'1600万',battery:'3300mAh',charge:'20W (Dash)',wireless:'—',os:'Android 7.1 (氢OS/氧OS)',weight:'162g',dim:'156.1×75×7.25mm',material:'星辰黑/熔岩红/砂岩白'},
+{id:'op6',model:'一加 6',series:'数字系列',en:'OnePlus 6',date:'2018-05',soc:'高通 骁龙 845',cpu:'8核 2.8GHz Kryo 385',gpu:'Adreno 630',ram:'6/8GB LPDDR4X',storage:'64/128/256GB UFS 2.1',display:'6.28" 1080×2280 Optic AMOLED',refresh:'60Hz',rear:'1600万+2000万双摄 (OIS)',front:'1600万',battery:'3300mAh',charge:'20W (Dash)',wireless:'—',os:'Android 8.1 (氢OS/氧OS)',weight:'177g',dim:'155.7×75.4×7.75mm',material:'亮瓷黑/墨岩黑/月牙白'},
+{id:'op6t',model:'一加 6T',series:'数字系列',en:'OnePlus 6T',date:'2018-10',soc:'高通 骁龙 845',cpu:'8核 2.8GHz Kryo 385',gpu:'Adreno 630',ram:'6/8GB LPDDR4X',storage:'128/256GB UFS 2.1',display:'6.41" 1080×2340 Optic AMOLED',refresh:'60Hz',rear:'1600万+2000万双摄 (OIS)',front:'1600万',battery:'3700mAh',charge:'20W (Dash)',wireless:'—',os:'Android 9.0 (氢OS/氧OS)',weight:'185g',dim:'157.5×74.8×8.2mm',material:'亮瓷黑/墨岩黑/电光紫'},
+{id:'op7',model:'一加 7',series:'数字系列',en:'OnePlus 7',date:'2019-05',soc:'高通 骁龙 855',cpu:'8核 2.84GHz Kryo 485',gpu:'Adreno 640',ram:'6/8GB LPDDR4X',storage:'128/256GB UFS 3.0',display:'6.41" 1080×2340 Optic AMOLED',refresh:'60Hz',rear:'4800万(IMX586)+500万双摄',front:'1600万',battery:'3700mAh',charge:'20W (Dash)',wireless:'—',os:'Android 9.0 (氢OS/氧OS)',weight:'182g',dim:'157.7×74.8×8.2mm',material:'曜岩灰/珐琅红'},
+{id:'op7p',model:'一加 7 Pro',series:'数字系列',en:'OnePlus 7 Pro',date:'2019-05',soc:'高通 骁龙 855',cpu:'8核 2.84GHz Kryo 485',gpu:'Adreno 640',ram:'6/8/12GB LPDDR4X',storage:'128/256GB UFS 3.0',display:'6.67" 1440×3120 Fluid AMOLED 90Hz',refresh:'90Hz',rear:'4800万(IMX586)+1600万超广角+800万长焦',front:'1600万 (升降)',battery:'4000mAh',charge:'30W (Warp)',wireless:'—',os:'Android 9.0 (氢OS/氧OS)',weight:'206g',dim:'162.6×75.9×8.8mm',material:'曜岩灰/星雾蓝/皓月金'},
+{id:'op7t',model:'一加 7T',series:'数字系列',en:'OnePlus 7T',date:'2019-10',soc:'高通 骁龙 855 Plus',cpu:'8核 2.96GHz Kryo 485',gpu:'Adreno 640',ram:'8GB LPDDR4X',storage:'128/256GB UFS 3.0',display:'6.55" 1080×2400 Fluid AMOLED 90Hz',refresh:'90Hz',rear:'4800万(IMX586)+1600万超广角+1200万长焦',front:'1600万',battery:'3800mAh',charge:'30W (Warp)',wireless:'—',os:'Android 10 (氢OS/氧OS)',weight:'190g',dim:'160.9×74.4×8.1mm',material:'冰川蓝/雾海绿'},
+{id:'op7tp',model:'一加 7T Pro',series:'数字系列',en:'OnePlus 7T Pro',date:'2019-10',soc:'高通 骁龙 855 Plus',cpu:'8核 2.96GHz Kryo 485',gpu:'Adreno 640',ram:'8/12GB LPDDR4X',storage:'256GB UFS 3.0',display:'6.67" 1440×3120 Fluid AMOLED 90Hz',refresh:'90Hz',rear:'4800万(IMX586)+1600万超广角+800万长焦',front:'1600万 (升降)',battery:'4085mAh',charge:'30W (Warp)',wireless:'—',os:'Android 10 (氢OS/氧OS)',weight:'206g',dim:'162.6×75.9×8.8mm',material:'海月蓝/凯夫拉'},
+{id:'op8',model:'一加 8',series:'数字系列',en:'OnePlus 8',date:'2020-04',soc:'高通 骁龙 865',cpu:'8核 2.84GHz Kryo 585',gpu:'Adreno 650',ram:'8/12GB LPDDR4X',storage:'128/256GB UFS 3.0',display:'6.55" 1080×2400 Fluid AMOLED 90Hz',refresh:'90Hz',rear:'4800万(IMX586)+1600万超广角+200万微距',front:'1600万',battery:'4300mAh',charge:'30W (Warp)',wireless:'—',os:'Android 10 (氧OS)',weight:'180g',dim:'160.2×72.9×8mm',material:'青空/银翼/黑镜'},
+{id:'op8p',model:'一加 8 Pro',series:'数字系列',en:'OnePlus 8 Pro',date:'2020-04',soc:'高通 骁龙 865',cpu:'8核 2.84GHz Kryo 585',gpu:'Adreno 650',ram:'8/12GB LPDDR5',storage:'128/256GB UFS 3.0',display:'6.78" 1440×3168 Fluid AMOLED 120Hz',refresh:'120Hz',rear:'4800万(IMX689)+4800万超广角+800万长焦+500万滤光',front:'1600万',battery:'4510mAh',charge:'30W (Warp)',wireless:'30W',os:'Android 10 (氧OS)',weight:'199g',dim:'165.3×74.3×8.5mm',material:'青空/蓝调/黑镜'},
+{id:'op8t',model:'一加 8T',series:'数字系列',en:'OnePlus 8T',date:'2020-10',soc:'高通 骁龙 865',cpu:'8核 2.84GHz Kryo 585',gpu:'Adreno 650',ram:'8/12GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.55" 1080×2400 Fluid AMOLED 120Hz',refresh:'120Hz',rear:'4800万(IMX586)+1600万超广角+500万微距+200万黑白',front:'1600万',battery:'4500mAh',charge:'65W (Warp)',wireless:'—',os:'Android 11 (氧OS)',weight:'188g',dim:'160.7×74.1×8.4mm',material:'青域/银时'},
+{id:'op9',model:'一加 9',series:'数字系列',en:'OnePlus 9',date:'2021-03',soc:'高通 骁龙 888',cpu:'8核 2.84GHz Kryo 680',gpu:'Adreno 660',ram:'8/12GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.55" 1080×2400 Fluid AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX689)+5000万超广角+200万黑白 哈苏',front:'1600万',battery:'4500mAh',charge:'65W (Warp)',wireless:'—',os:'Android 11 (氧OS/ColorOS)',weight:'183g',dim:'160×74.2×8.7mm',material:'鲸蓝/黑曜/紫翼'},
+{id:'op9p',model:'一加 9 Pro',series:'数字系列',en:'OnePlus 9 Pro',date:'2021-03',soc:'高通 骁龙 888',cpu:'8核 2.84GHz Kryo 680',gpu:'Adreno 660',ram:'8/12GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.7" 1440×3216 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'4800万(IMX789)+5000万超广角+800万长焦+200万黑白 哈苏',front:'1600万',battery:'4500mAh',charge:'65W (Warp)',wireless:'50W',os:'Android 11 (氧OS/ColorOS)',weight:'197g',dim:'163.2×73.6×8.7mm',material:'闪银/绿洲/黑洞'},
+{id:'op9r',model:'一加 9R',series:'数字系列',en:'OnePlus 9R',date:'2021-04',soc:'高通 骁龙 870',cpu:'8核 3.2GHz Kryo 585',gpu:'Adreno 650',ram:'8/12GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.55" 1080×2400 Fluid AMOLED 120Hz',refresh:'120Hz',rear:'4800万(IMX586)+1600万超广角+500万微距+200万黑白',front:'1600万',battery:'4500mAh',charge:'65W (Warp)',wireless:'—',os:'Android 11 (氧OS/ColorOS)',weight:'189g',dim:'160.7×74.1×8.4mm',material:'蓝屿/黑岛'},
+{id:'op9rt',model:'一加 9RT',series:'数字系列',en:'OnePlus 9RT',date:'2021-10',soc:'高通 骁龙 888',cpu:'8核 2.84GHz Kryo 680',gpu:'Adreno 660',ram:'8/12GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.62" 1080×2400 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX766)+1600万超广角+200万微距',front:'1600万',battery:'4500mAh',charge:'65T (Warp)',wireless:'—',os:'Android 11 (ColorOS)',weight:'198.5g',dim:'162.2×74.6×8.3mm',material:'骇客银/暗物质'},
+{id:'op10p',model:'一加 10 Pro',series:'数字系列',en:'OnePlus 10 Pro',date:'2022-01',soc:'高通 骁龙 8 Gen1',cpu:'8核 3.0GHz Cortex-X2',gpu:'Adreno 730',ram:'8/12GB LPDDR5',storage:'128/256/512GB UFS 3.1',display:'6.7" 1440×3216 LTPO 2.0 AMOLED 120Hz',refresh:'120Hz',rear:'4800万(IMX789)+5000万超广角+800万长焦 哈苏',front:'3200万',battery:'5000mAh',charge:'80W',wireless:'50W',os:'Android 12 (氧OS/ColorOS)',weight:'200.5g',dim:'163×73.9×8.5mm',material:'万物青/破界黑/胖达白'},
+{id:'op10t',model:'一加 10T',series:'数字系列',en:'OnePlus 10T',date:'2022-08',soc:'高通 骁龙 8+ Gen1',cpu:'8核 3.2GHz Cortex-X2',gpu:'Adreno 730',ram:'8/12/16GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.7" 1080×2412 Fluid AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX766)+800万超广角+200万微距',front:'1600万',battery:'4800mAh',charge:'150W',wireless:'—',os:'Android 12 (氧OS/ColorOS)',weight:'203.5g',dim:'163×75.4×8.75mm',material:'月岩黑/青森'},
+{id:'op11',model:'一加 11',series:'数字系列',en:'OnePlus 11',date:'2023-01',soc:'高通 骁龙 8 Gen2',cpu:'8核 3.2GHz Cortex-X3',gpu:'Adreno 740',ram:'8/12/16GB LPDDR5X',storage:'128/256/512GB UFS 4.0',display:'6.7" 1440×3216 LTPO 3.0 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+4800万超广角+3200万人像 哈苏',front:'1600万',battery:'5000mAh',charge:'100W',wireless:'—',os:'Android 13 (氧OS/ColorOS)',weight:'205g',dim:'163.1×74.1×8.53mm',material:'无尽黑/一瞬青'},
+{id:'op11r',model:'一加 11R',series:'数字系列',en:'OnePlus 11R',date:'2023-02',soc:'高通 骁龙 8+ Gen1',cpu:'8核 3.2GHz Cortex-X2',gpu:'Adreno 730',ram:'8/12/16GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.7" 1080×2412 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'100W',wireless:'—',os:'Android 13 (ColorOS)',weight:'204g',dim:'163.1×75.3×8.7mm',material:'浩瀚黑/冰河蓝'},
+{id:'op12',model:'一加 12',series:'数字系列',en:'OnePlus 12',date:'2023-12',soc:'高通 骁龙 8 Gen3',cpu:'8核 3.3GHz Cortex-X4',gpu:'Adreno 750',ram:'12/16/24GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.82" 1440×3168 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(LYT-808)+4800万超广角+6400万潜望长焦 哈苏',front:'3200万',battery:'5400mAh',charge:'100W',wireless:'50W',os:'Android 14 (氧OS/ColorOS)',weight:'220g',dim:'164.3×75.8×9.15mm',material:'留白/苍绿/岩黑'},
+{id:'op12r',model:'一加 12R',series:'数字系列',en:'OnePlus 12R',date:'2024-01',soc:'高通 骁龙 8 Gen2',cpu:'8核 3.2GHz Cortex-X3',gpu:'Adreno 740',ram:'8/12/16GB LPDDR5X',storage:'128/256GB UFS 3.1',display:'6.78" 1264×2780 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5500mAh',charge:'100W',wireless:'—',os:'Android 14 (氧OS/ColorOS)',weight:'207g',dim:'163.3×75.3×8.8mm',material:'冷静蓝/进击黑'},
+{id:'op13',model:'一加 13',series:'数字系列',en:'OnePlus 13',date:'2024-10',soc:'高通 骁龙 8 Elite',cpu:'8核 4.32GHz Oryon',gpu:'Adreno 830',ram:'12/16/24GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.82" 1440×3168 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(LYT-808)+5000万超广角+5000万潜望长焦 哈苏',front:'3200万',battery:'6000mAh',charge:'100W',wireless:'50W',os:'Android 15 (ColorOS 15)',weight:'210g',dim:'162.9×76.5×8.5mm',material:'白露晨曦/蓝调时刻/黑曜秘境'},
+{id:'op13r',model:'一加 13R',series:'数字系列',en:'OnePlus 13R',date:'2025-01',soc:'高通 骁龙 8 Gen3',cpu:'8核 3.3GHz Cortex-X4',gpu:'Adreno 750',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.78" 1264×2780 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(LYT-700C)+800万超广角+200万微距',front:'1600万',battery:'6000mAh',charge:'100W',wireless:'—',os:'Android 15 (ColorOS 15)',weight:'206g',dim:'161.7×75.8×8.2mm',material:'星翰黑/琥珀金'},
+{id:'op13t',model:'一加 13T',series:'数字系列',en:'OnePlus 13T',date:'2025-04',soc:'高通 骁龙 8 Elite',cpu:'8核 4.32GHz Oryon',gpu:'Adreno 830',ram:'12/16GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.32" 1216×2640 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX906)+5000万长焦 OPPO超光影影像',front:'1600万',battery:'6260mAh',charge:'80W',wireless:'—',os:'Android 15 (ColorOS 15)',weight:'185g',dim:'150.8×71.7×8.15mm',material:'晨雾灰/怦然粉/云墨黑'},
+{id:'op15',model:'一加 15',series:'数字系列',en:'OnePlus 15',date:'2025-10',soc:'高通 骁龙 8 Elite Gen5',cpu:'8核 4.6GHz Oryon',gpu:'Adreno 8系列',ram:'12/16GB LPDDR5X Ultra+',storage:'256/512GB/1TB UFS 4.1',display:'6.78" 1272×2772 1.5K LTPO 165Hz',refresh:'165Hz',rear:'三重50MP LUMO凝光影像',front:'3200万',battery:'7300mAh',charge:'120W',wireless:'50W',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'原色沙丘/绝对黑/雾光紫'},
+{id:'op15t',model:'一加 15T',series:'数字系列',en:'OnePlus 15T',date:'2026-03',soc:'高通 骁龙 8 Elite Gen5',cpu:'8核 4.6GHz Oryon',gpu:'Adreno 8系列',ram:'12/16GB LPDDR5X Ultra+',storage:'256/512GB UFS 4.1',display:'6.32" 1216×2640 1.5K 165Hz LTPS直屏',refresh:'165Hz',rear:'5000万+潜望长焦 LUMO凝光影像',front:'1600万',battery:'7500mAh',charge:'100W+50W无线',wireless:'50W',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'IP66/68/69/69K'},
+{id:'op16',model:'一加 16',series:'数字系列',en:'OnePlus 16',date:'2026-10',soc:'高通 骁龙 8 Elite Extreme Gen6',cpu:'8核 2×5.01GHz+3×4.03GHz+3×3.74GHz Oryon',gpu:'Adreno 850',ram:'12/16GB LPDDR5X Ultra',storage:'256/512GB/1TB UFS 4.1',display:'6.78" 1272×2772 1.5K LTPO 直屏 (BOE X4)',refresh:'185Hz',rear:'2亿(1/1.4" OIS)+5000万潜望长焦(3X)+5000万超广角 LUMO',front:'5000万',battery:'9000mAh',charge:'100W',wireless:'50W',os:'Android 17 (ColorOS 17)',weight:'217/220g',dim:'161.4×76.7×8.5mm',material:'明日星光/黑暗森林/火星杰作 IP68/69K'},
+{id:'ace1',model:'一加 Ace',series:'Ace系列',en:'OnePlus Ace',date:'2022-04',soc:'联发科 天玑 8100-Max',cpu:'8核 2.85GHz Cortex-A78',gpu:'Mali-G610 MC6',ram:'8/12GB LPDDR5',storage:'128/256/512GB UFS 3.1',display:'6.7" 1080×2412 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX766)+800万超广角+200万微距',front:'1600万',battery:'4500mAh',charge:'150W',wireless:'—',os:'Android 12 (ColorOS)',weight:'186g',dim:'163.3×76.2×8.2mm',material:'开黑/回蓝'},
+{id:'acerace',model:'一加 Ace 竞速版',series:'Ace系列',en:'OnePlus Ace Racing',date:'2022-05',soc:'联发科 天玑 8100-Max',cpu:'8核 2.85GHz Cortex-A78',gpu:'Mali-G610 MC6',ram:'8/12GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.59" 1080×2412 IPS LCD 120Hz',refresh:'120Hz',rear:'6400万+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'67W',wireless:'—',os:'Android 12 (ColorOS)',weight:'205g',dim:'164.6×75.7×8.7mm',material:'竞技灰/光速蓝'},
+{id:'acepro',model:'一加 Ace Pro',series:'Ace系列',en:'OnePlus Ace Pro',date:'2022-08',soc:'高通 骁龙 8+ Gen1',cpu:'8核 3.2GHz Cortex-X2',gpu:'Adreno 730',ram:'12/16GB LPDDR5',storage:'256/512GB UFS 3.1',display:'6.7" 1080×2412 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX766)+800万超广角+200万微距',front:'1600万',battery:'4800mAh',charge:'150W',wireless:'—',os:'Android 12 (ColorOS)',weight:'203.5g',dim:'163×75.4×8.75mm',material:'黑森/青雾'},
+{id:'ace2',model:'一加 Ace 2',series:'Ace系列',en:'OnePlus Ace 2',date:'2023-02',soc:'高通 骁龙 8+ Gen1',cpu:'8核 3.2GHz Cortex-X2',gpu:'Adreno 730',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 3.1',display:'6.74" 1240×2772 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'100W',wireless:'—',os:'Android 13 (ColorOS)',weight:'204g',dim:'163.4×74.3×8.7mm',material:'浩瀚黑/冰河蓝'},
+{id:'ace2v',model:'一加 Ace 2V',series:'Ace系列',en:'OnePlus Ace 2V',date:'2023-03',soc:'联发科 天玑 9000',cpu:'8核 3.05GHz Cortex-X2',gpu:'Mali-G710 MC10',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 3.1',display:'6.74" 1240×2772 AMOLED 120Hz',refresh:'120Hz',rear:'6400万+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'80W',wireless:'—',os:'Android 13 (ColorOS)',weight:'191.5g',dim:'162.6×75.1×8.15mm',material:'黑岩/青釉'},
+{id:'ace2pro',model:'一加 Ace 2 Pro',series:'Ace系列',en:'OnePlus Ace 2 Pro',date:'2023-08',soc:'高通 骁龙 8 Gen2',cpu:'8核 3.2GHz Cortex-X3',gpu:'Adreno 740',ram:'12/16/24GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.74" 1240×2772 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'150W',wireless:'—',os:'Android 13 (ColorOS)',weight:'210g',dim:'163.1×74.2×8.98mm',material:'钛空灰/极光绿'},
+{id:'ace3',model:'一加 Ace 3',series:'Ace系列',en:'OnePlus Ace 3',date:'2024-01',soc:'高通 骁龙 8 Gen2',cpu:'8核 3.2GHz Cortex-X3',gpu:'Adreno 740',ram:'12/16GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.78" 1264×2780 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5500mAh',charge:'100W',wireless:'—',os:'Android 14 (ColorOS)',weight:'207g',dim:'163.3×75.3×8.8mm',material:'鸣沙金/月海蓝/星辰黑'},
+{id:'ace3v',model:'一加 Ace 3V',series:'Ace系列',en:'OnePlus Ace 3V',date:'2024-03',soc:'高通 骁龙 7+ Gen3',cpu:'8核 2.8GHz Cortex-X4',gpu:'Adreno 732',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.74" 1240×2772 AMOLED 120Hz 直屏',refresh:'120Hz',rear:'5000万(IMX882)+800万超广角',front:'1600万',battery:'5500mAh',charge:'100W',wireless:'—',os:'Android 14 (ColorOS)',weight:'200g',dim:'162.7×75.2×8.47mm',material:'幻紫银/钛空灰'},
+{id:'ace3pro',model:'一加 Ace 3 Pro',series:'Ace系列',en:'OnePlus Ace 3 Pro',date:'2024-06',soc:'高通 骁龙 8 Gen3',cpu:'8核 3.3GHz Cortex-X4',gpu:'Adreno 750',ram:'12/16/24GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.78" 1264×2780 LTPO AMOLED 120Hz 曲屏',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'6100mAh',charge:'100W',wireless:'—',os:'Android 14 (ColorOS)',weight:'212g',dim:'163.3×75.3×8.85mm',material:'钛空镜银/绿野素青/超跑瓷'},
+{id:'ace5',model:'一加 Ace 5',series:'Ace系列',en:'OnePlus Ace 5',date:'2024-12',soc:'高通 骁龙 8 Gen3',cpu:'8核 3.3GHz Cortex-X4',gpu:'Adreno 750',ram:'12/16GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.78" 1264×2780 1.5K LTPO 120Hz直屏',refresh:'120Hz',rear:'5000万(IMX906)+800万超广角+200万微距',front:'1600万',battery:'6400mAh',charge:'80W',wireless:'—',os:'Android 15 (ColorOS 15)',weight:'206g',dim:'161.7×75.8×8.2mm',material:'全速黑/急速蓝/钛合金灰'},
+{id:'ace5pro',model:'一加 Ace 5 Pro',series:'Ace系列',en:'OnePlus Ace 5 Pro',date:'2024-12',soc:'高通 骁龙 8 Elite',cpu:'8核 4.32GHz Oryon',gpu:'Adreno 830',ram:'12/16GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.78" 1264×2780 LTPO AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX906)+800万超广角+200万微距',front:'1600万',battery:'6100mAh',charge:'100W',wireless:'—',os:'Android 15 (ColorOS 15)',weight:'203g',dim:'161.7×75.8×8.2mm',material:'潜航黑/星穹紫'},
+{id:'ace5ultra',model:'一加 Ace 5 至尊版',series:'Ace系列',en:'OnePlus Ace 5 Ultra',date:'2025-05',soc:'联发科 天玑 9400+',cpu:'8核 3.4GHz',gpu:'Mali-G925 Immortalis',ram:'12/16GB LPDDR5X',storage:'256/512GB/1TB UFS 4.0',display:'6.83" 1.5K 144Hz LTPS直屏',refresh:'144Hz',rear:'5000万(IMX906)+800万超广角+200万微距',front:'1600万',battery:'6700mAh',charge:'100W',wireless:'—',os:'Android 15 (ColorOS 15)',weight:'—',dim:'—',material:'IP65'},
+{id:'ace5racing',model:'一加 Ace 5 竞速版',series:'Ace系列',en:'OnePlus Ace 5 Racing',date:'2025-05',soc:'联发科 天玑 9400e',cpu:'8核',gpu:'Mali-G9系列',ram:'12GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.78" 1.5K 120Hz直屏',refresh:'120Hz',rear:'5000万(IMX906)+800万超广角',front:'1600万',battery:'7100mAh',charge:'80W',wireless:'—',os:'Android 15 (ColorOS 15)',weight:'—',dim:'—',material:'—'},
+{id:'ace6',model:'一加 Ace 6',series:'Ace系列',en:'OnePlus Ace 6',date:'2025-10',soc:'高通 骁龙 8 Elite',cpu:'8核',gpu:'Adreno 830',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.83" 1272×2800 1.5K 165Hz LTPS直屏',refresh:'165Hz',rear:'5000万+800万超广角+200万微距',front:'1600万',battery:'7800mAh',charge:'120W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'IP66/68/69/69K'},
+{id:'ace6t',model:'一加 Ace 6T',series:'Ace系列',en:'OnePlus Ace 6T',date:'2025-12',soc:'高通 骁龙 8 Gen5',cpu:'8核',gpu:'Adreno 8系列',ram:'12/16GB LPDDR5X Ultra',storage:'256/512GB UFS 4.1',display:'6.83" 1272×2800 1.5K 165Hz LTPS直屏',refresh:'165Hz',rear:'5000万+800万超广角+200万微距',front:'1600万',battery:'8300mAh',charge:'100W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'IP66/68/69/69K'},
+{id:'ace6ultra',model:'一加 Ace 6 至尊版',series:'Ace系列',en:'OnePlus Ace 6 Ultra',date:'2026-04',soc:'联发科 天玑 9500',cpu:'8核 4.21GHz',gpu:'Mali Drage MC12',ram:'12/16GB LPDDR5X Ultra',storage:'256/512GB/1TB UFS 4.1',display:'6.78" 1.5K 165Hz BOE直屏',refresh:'165Hz',rear:'5000万+800万超广角+200万微距',front:'1600万',battery:'8600mAh',charge:'120W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'—'},
+{id:'ace7',model:'一加 Ace 7',series:'Ace系列',en:'OnePlus Ace 7',date:'2026-10',soc:'高通 骁龙 8 Elite Gen5 V Series',cpu:'8核 2×4.6GHz+6×3.62GHz Oryon V3',gpu:'Adreno 840',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 4.1',display:'6.78" 1272×2772 1.5K LTPO 直屏 (BOE X4)',refresh:'185Hz',rear:'2亿(1/1.56" OIS)+800万超广角',front:'1600万',battery:'9000mAh',charge:'100W',wireless:'—',os:'Android 17 (ColorOS 17)',weight:'217/223g',dim:'162.3×77.4×8.5mm',material:'淬火/极夜黑/流光白 IP66/68/69/69K'},
+{id:'ace7pro',model:'一加 Ace 7 Pro',series:'Ace系列',en:'OnePlus Ace 7 Pro',date:'2026-10',soc:'高通 骁龙 8 Elite Gen5',cpu:'8核 2×4.6GHz+6×3.62GHz Oryon V3',gpu:'Adreno 840',ram:'12/16GB LPDDR5X',storage:'256/512GB/1TB UFS 4.1',display:'6.78" 1272×2772 1.5K LTPO 直屏 (BOE X4)',refresh:'185Hz',rear:'2亿(1/1.56" OIS)+5000万潜望长焦(3.5X) OPPO旗舰算法',front:'1600万',battery:'9000mAh',charge:'100W',wireless:'—',os:'Android 17 (ColorOS 17)',weight:'218/225g',dim:'162.3×77.4×8.5mm',material:'破风/极夜黑/流光白 IP66/68/69/69K'},
+{id:'nord1',model:'一加 Nord',series:'Nord系列',en:'OnePlus Nord',date:'2020-07',soc:'高通 骁龙 765G',cpu:'8核 2.4GHz Kryo 475',gpu:'Adreno 620',ram:'6/8/12GB LPDDR4X',storage:'64/128/256GB UFS 2.1',display:'6.44" 1080×2400 Fluid AMOLED 90Hz',refresh:'90Hz',rear:'4800万(IMX586)+800万超广角+500万景深+200万微距',front:'3200万+800万双摄',battery:'4115mAh',charge:'30T (Warp)',wireless:'—',os:'Android 10 (氧OS)',weight:'184g',dim:'158.3×73.3×8.2mm',material:'灰色玛瑙/蓝色大理石'},
+{id:'nord2',model:'一加 Nord 2',series:'Nord系列',en:'OnePlus Nord 2',date:'2021-07',soc:'联发科 天玑 1200-AI',cpu:'8核 3.0GHz Cortex-A78',gpu:'Mali-G77 MC9',ram:'6/8/12GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.43" 1080×2400 Fluid AMOLED 90Hz',refresh:'90Hz',rear:'5000万(IMX766)+800万超广角+200万黑白',front:'3200万',battery:'4500mAh',charge:'65W (Warp)',wireless:'—',os:'Android 11 (氧OS)',weight:'189g',dim:'158.9×73.2×8.25mm',material:'灰山脉/绿林/蓝雾'},
+{id:'nord2t',model:'一加 Nord 2T',series:'Nord系列',en:'OnePlus Nord 2T',date:'2022-05',soc:'联发科 天玑 1300',cpu:'8核 3.0GHz Cortex-A78',gpu:'Mali-G77 MC9',ram:'8/12GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.43" 1080×2400 AMOLED 90Hz',refresh:'90Hz',rear:'5000万(IMX766)+800万超广角+200万黑白',front:'3200万',battery:'4500mAh',charge:'80W (SUPERVOOC)',wireless:'—',os:'Android 12 (氧OS)',weight:'190g',dim:'159.1×73.2×8.2mm',material:'灰玉/雾影'},
+{id:'nord3',model:'一加 Nord 3',series:'Nord系列',en:'OnePlus Nord 3',date:'2023-07',soc:'联发科 天玑 9000',cpu:'8核 3.05GHz Cortex-X2',gpu:'Mali-G710 MC10',ram:'8/16GB LPDDR5X',storage:'128/256GB UFS 3.1',display:'6.74" 1240×2772 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'80W (SUPERVOOC)',wireless:'—',os:'Android 13 (氧OS)',weight:'193.5g',dim:'162.6×75.1×8.15mm',material:'灰/绿'},
+{id:'nord4',model:'一加 Nord 4',series:'Nord系列',en:'OnePlus Nord 4',date:'2024-08',soc:'高通 骁龙 7+ Gen3',cpu:'8核 2.8GHz Cortex-X4',gpu:'Adreno 732',ram:'8/12/16GB LPDDR5X',storage:'128/256/512GB UFS 4.0',display:'6.74" 1240×2772 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5500mAh',charge:'100W (SUPERVOOC)',wireless:'—',os:'Android 14 (氧OS)',weight:'—',dim:'—',material:'金属一体化机身'},
+{id:'nord5',model:'一加 Nord 5',series:'Nord系列',en:'OnePlus Nord 5',date:'2025',soc:'高通 骁龙 8s Gen4',cpu:'8核',gpu:'Adreno',ram:'8/12GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.74" AMOLED 120Hz',refresh:'120Hz',rear:'5000万+800万',front:'3200万',battery:'—',charge:'100W',wireless:'—',os:'Android 15 (氧OS)',weight:'—',dim:'—',material:'—'},
+{id:'nord6',model:'一加 Nord 6',series:'Nord系列',en:'OnePlus Nord 6',date:'2026-04',soc:'高通 骁龙 8s Gen4',cpu:'8核 1×3.21GHz+3×3.0GHz+2×2.8GHz+2×2.0GHz',gpu:'Adreno 825',ram:'8/12GB LPDDR5X',storage:'256/512GB UFS 4.1',display:'6.78" 1272×2772 1.5K AMOLED 165Hz',refresh:'165Hz',rear:'5000万(LYTIA OIS)+800万超广角',front:'3200万',battery:'7500mAh (印度版9000mAh)',charge:'80W',wireless:'—',os:'Android 16 (氧OS 16)',weight:'210g',dim:'162.5×77.5×8.5mm',material:'Fresh Mint/Pitch Black/Quick Silver'},
+{id:'ce1',model:'一加 Nord CE',series:'Nord CE系列',en:'OnePlus Nord CE',date:'2021-06',soc:'高通 骁龙 750G',cpu:'8核 2.2GHz Kryo 570',gpu:'Adreno 619',ram:'6/8/12GB LPDDR4X',storage:'128/256GB UFS 2.1',display:'6.43" 1080×2400 AMOLED 90Hz',refresh:'90Hz',rear:'6400万+800万超广角+200万黑白',front:'1600万',battery:'4500mAh',charge:'30W (Warp)',wireless:'—',os:'Android 11 (氧OS)',weight:'170g',dim:'159.2×73.5×7.9mm',material:'蓝/银/灰'},
+{id:'ce2',model:'一加 Nord CE 2',series:'Nord CE系列',en:'OnePlus Nord CE 2',date:'2022-02',soc:'联发科 天玑 900',cpu:'8核 2.4GHz Cortex-A78',gpu:'Mali-G68 MC4',ram:'6/8GB LPDDR4X',storage:'128GB UFS 2.2',display:'6.43" 1080×2400 AMOLED 90Hz',refresh:'90Hz',rear:'6400万+800万超广角+200万微距',front:'1600万',battery:'4500mAh',charge:'65W (SUPERVOOC)',wireless:'—',os:'Android 11 (氧OS)',weight:'173g',dim:'160.6×73.2×7.8mm',material:'灰/蓝'},
+{id:'ce3',model:'一加 Nord CE 3',series:'Nord CE系列',en:'OnePlus Nord CE 3',date:'2023-08',soc:'高通 骁龙 782G',cpu:'8核 2.7GHz Kryo 670',gpu:'Adreno 642L',ram:'8/12GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.7" 1080×2412 Fluid AMOLED 120Hz',refresh:'120Hz',rear:'5000万(IMX890)+800万超广角+200万微距',front:'1600万',battery:'5000mAh',charge:'80W (SUPERVOOC)',wireless:'—',os:'Android 13 (氧OS)',weight:'184g',dim:'162.7×75.5×8.2mm',material:'灰/蓝'},
+{id:'ce4',model:'一加 Nord CE 4',series:'Nord CE系列',en:'OnePlus Nord CE 4',date:'2024-04',soc:'高通 骁龙 7 Gen3',cpu:'8核 2.63GHz Cortex-A715',gpu:'Adreno 720',ram:'8GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.7" 1080×2412 AMOLED 120Hz',refresh:'120Hz',rear:'5000万(LYT-600)+800万超广角',front:'1600万',battery:'5500mAh',charge:'100W (SUPERVOOC)',wireless:'—',os:'Android 14 (氧OS)',weight:'—',dim:'—',material:'—'},
+{id:'ce5',model:'一加 Nord CE 5',series:'Nord CE系列',en:'OnePlus Nord CE 5',date:'2025',soc:'高通 骁龙 7+ Gen3',cpu:'8核',gpu:'Adreno',ram:'8/12GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.7" AMOLED 120Hz',refresh:'120Hz',rear:'5000万+800万',front:'1600万',battery:'—',charge:'100W',wireless:'—',os:'Android 15 (氧OS)',weight:'—',dim:'—',material:'—'},
+{id:'ce6',model:'一加 Nord CE 6',series:'Nord CE系列',en:'OnePlus Nord CE 6',date:'2026-05',soc:'高通 骁龙 7s Gen4',cpu:'8核',gpu:'Adreno',ram:'8/12GB LPDDR5X',storage:'128/256GB',display:'6.78" 1272×2772 1.5K AMOLED 144Hz',refresh:'144Hz',rear:'5000万+200万',front:'3200万',battery:'8000mAh',charge:'80W',wireless:'—',os:'Android 16 (氧OS 16)',weight:'—',dim:'—',material:'IP66/68/69/69K'},
+{id:'turbo6',model:'一加 Turbo 6',series:'Turbo系列',en:'OnePlus Turbo 6',date:'2026-01',soc:'高通 骁龙 8s Gen4',cpu:'8核',gpu:'Adreno',ram:'12/16GB LPDDR5X',storage:'256/512GB UFS 4.0',display:'6.78" 1272×2772 AMOLED 165Hz',refresh:'165Hz',rear:'5000万+800万',front:'1600万',battery:'9000mAh',charge:'80W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'IP66/68/69'},
+{id:'turbo6v',model:'一加 Turbo 6V',series:'Turbo系列',en:'OnePlus Turbo 6V',date:'2026-01',soc:'高通 骁龙 7s Gen4',cpu:'8核',gpu:'Adreno',ram:'8/12GB LPDDR4X',storage:'256/512GB UFS 3.1',display:'6.78" 2772×1272 1.5K AMOLED 144Hz',refresh:'144Hz',rear:'5000万+200万',front:'1600万',battery:'9000mAh',charge:'80W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'215g',dim:'162.46×77.45×8.65mm',material:'新星白/无畏蓝/独行黑'},
+{id:'turbo6x',model:'一加 Turbo 6X',series:'Turbo系列',en:'OnePlus Turbo 6X',date:'2026-06',soc:'联发科 天玑 7360 SUPER',cpu:'8核 2.5GHz',gpu:'Mali-G615',ram:'8/12GB LPDDR4X',storage:'128/256GB UFS 3.1',display:'6.72" 2400×1080 LCD 144Hz',refresh:'144Hz',rear:'5000万+200万',front:'800万',battery:'7000mAh',charge:'45W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'—',dim:'—',material:'白里挑一/踏青云/星耀黑'},
+{id:'turbo6xpro',model:'一加 Turbo 6X Pro',series:'Turbo系列',en:'OnePlus Turbo 6X Pro',date:'2026-06',soc:'联发科 天玑 7400 SUPER',cpu:'8核',gpu:'Mali-G615',ram:'8/12GB LPDDR5',storage:'128/256GB UFS 3.1',display:'6.78" 2772×1272 1.5K 三星OLED 144Hz',refresh:'144Hz',rear:'5000万(OV50D40 OIS)+800万超广角',front:'1600万',battery:'8000mAh',charge:'80W',wireless:'—',os:'Android 16 (ColorOS 16)',weight:'213g',dim:'—',material:'心想事橙/跃马黑'},
+{id:'n6',model:'一加 N6',series:'N系列',en:'OnePlus N6',date:'2026-06',soc:'联发科 天玑 6360 Apex',cpu:'8核',gpu:'Mali-G6系列',ram:'4/6GB LPDDR4X',storage:'128GB UFS 2.2+microSD',display:'6.78" AMOLED 120Hz',refresh:'120Hz',rear:'5000万',front:'800万',battery:'8000mAh',charge:'45W',wireless:'—',os:'Android 16 (氧OS 16)',weight:'—',dim:'—',material:'Fresh Mint/Midnight Green'},
+{id:'n6x',model:'一加 N6X',series:'N系列',en:'OnePlus N6x',date:'2026-07',soc:'联发科 天玑 6360 Apex',cpu:'8核 2.4GHz Cortex-A76',gpu:'Mali-G57 MC2',ram:'4GB LPDDR4X',storage:'64/128GB UFS 2.1+microSD',display:'6.8" 720×1570 IPS LCD 120Hz',refresh:'120Hz',rear:'1300万',front:'500万',battery:'7000mAh',charge:'15W',wireless:'—',os:'Android 16 (氧OS 16)',weight:'214g',dim:'166.4×78.1×8.7mm',material:'Burgundy Red/Ice Blue'},
+{id:'open1',model:'一加 Open',series:'折叠屏',en:'OnePlus Open',date:'2023-10',soc:'高通 骁龙 8 Gen2',cpu:'8核 3.2GHz Cortex-X3',gpu:'Adreno 740',ram:'16GB LPDDR5X',storage:'512GB UFS 4.0',display:'外:6.31" 1116×2484 AMOLED 120Hz / 内:7.82" 2268×2440 AMOLED 120Hz',refresh:'120Hz',rear:'4800万(LYT-T808)+4800万超广角+6400万潜望长焦 哈苏',front:'外:3200万 / 内:2000万',battery:'4805mAh',charge:'67W',wireless:'—',os:'Android 13 (氧OS)',weight:'239g(皮)/245g(玻)',dim:'展开:153.4×143.1×5.8mm / 折叠:153.4×73.3×11.7mm',material:'黑/绿'}
+];
+
+// ===== 主逻辑 =====
+const SPEC_KEYS=[
+  {key:'model',label:'型号'},{key:'en',label:'英文名'},{key:'date',label:'发布时间'},{key:'series',label:'系列'},
+  {key:'soc',label:'处理器'},{key:'cpu',label:'CPU'},{key:'gpu',label:'GPU'},{key:'ram',label:'内存'},
+  {key:'storage',label:'存储'},{key:'display',label:'屏幕'},{key:'refresh',label:'刷新率'},{key:'rear',label:'后置相机'},
+  {key:'front',label:'前置相机'},{key:'battery',label:'电池'},{key:'charge',label:'有线充电'},{key:'wireless',label:'无线充电'},
+  {key:'os',label:'系统'},{key:'weight',label:'重量'},{key:'dim',label:'尺寸'},{key:'material',label:'材质/颜色'}
+];
+function getSeries(p){return p.series||'其他'}
+const SERIES=[...new Set(PHONES.map(getSeries))];
+let currentFilter='',selected=[],selectedA='',selectedB='';
+const ssInstances={};
+function createSearchSelect(side){
+  var input=document.getElementById('ssInput'+side),dropdown=document.getElementById('ssDropdown'+side);
+  var isOpen=false,filterText='',highlightedIdx=-1;
+  function getResults(q){
+    var t=q.toLowerCase().replace(/\s/g,'');
+    if(!t)return PHONES.slice(0,50);
+    return PHONES.filter(function(p){return(p.model+' '+p.en+' '+p.soc+' '+p.series).toLowerCase().replace(/\s/g,'').indexOf(t)!==-1}).slice(0,80);
+  }
+  function hl(txt,q){
+    if(!q.trim())return txt;
+    var cq=q.trim().toLowerCase().replace(/\s/g,''),ct=txt.toLowerCase().replace(/\s/g,''),i=ct.indexOf(cq);
+    if(i===-1)return txt;
+    var oi=0,ci=0;while(ci<i){if(txt[oi]!==' ')ci++;oi++}
+    var ml=0,qc=0;while(qc<cq.length&&oi+ml<txt.length){if(txt[oi+ml]!==' ')qc++;ml++}
+    return txt.slice(0,oi)+'<em>'+txt.slice(oi,oi+ml)+'</em>'+txt.slice(oi+ml);
+  }
+  function render(){
+    if(!isOpen){dropdown.classList.remove('open');dropdown.innerHTML='';return}
+    var r=getResults(filterText),sid=side==='A'?selectedA:selectedB;
+    if(!r.length){dropdown.innerHTML='<div class="ss-no-result">未找到匹配机型</div>';dropdown.classList.add('open');return}
+    dropdown.innerHTML=r.map(function(p,i){
+      return '<div class="ss-item'+(i===highlightedIdx?' highlighted':'')+(p.id===sid?' selected':'')+'" onclick="ssInstances.'+side+'.selectItem('+i+')"><div><span class="ss-name">'+hl(p.model,filterText)+'</span><span class="ss-series">'+p.series+'</span></div><span class="ss-meta">'+p.soc+' · '+p.date+'</span></div>';
+    }).join('');
+    dropdown.classList.add('open');
+    var h=dropdown.querySelector('.highlighted');if(h)h.scrollIntoView({block:'nearest'});
+  }
+  function selectItem(i){
+    var r=getResults(filterText),p=r[i];if(!p)return;
+    if(side==='A')selectedA=p.id;else selectedB=p.id;
+    input.value=p.model+' ('+p.date+')';input.classList.add('has-value');close();updateCompareBtn();
+  }
+  function open(){isOpen=true;highlightedIdx=-1;render()}
+  function close(){isOpen=false;dropdown.classList.remove('open')}
+  function clearSel(){
+    if(side==='A')selectedA='';else selectedB='';
+    input.value='';input.classList.remove('has-value');filterText='';close();updateCompareBtn();
+  }
+  input.addEventListener('input',function(){filterText=input.value;highlightedIdx=-1;if(!isOpen)isOpen=true;render()});
+  input.addEventListener('focus',open);
+  input.addEventListener('keydown',function(e){
+    var r=getResults(filterText);if(!r.length)return;
+    if(e.key==='ArrowDown'){e.preventDefault();highlightedIdx=Math.min(highlightedIdx+1,r.length-1);render()}
+    else if(e.key==='ArrowUp'){e.preventDefault();highlightedIdx=Math.max(highlightedIdx-1,0);render()}
+    else if(e.key==='Enter'&&highlightedIdx>=0){e.preventDefault();selectItem(highlightedIdx)}
+    else if(e.key==='Escape')close();
+  });
+  document.addEventListener('click',function(e){var c=document.getElementById('ss'+side);if(c&&!c.contains(e.target))close()});
+  var inst={selectItem:selectItem,clearSelection:clearSel};
+  ssInstances[side]=inst;return inst;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var ft=document.getElementById('filterTabs');
+  ft.innerHTML='<span class="filter-tab active" data-s="" onclick="setFilter(\'\')">全部</span>'+SERIES.map(function(s){return '<span class="filter-tab" data-s="'+s+'" onclick="setFilter(\''+s+'\')">'+s+'</span>'}).join('');
+  createSearchSelect('A');createSearchSelect('B');renderGrid();
+  document.getElementById('search').addEventListener('input',renderGrid);
+  document.getElementById('detailModal').onclick=function(e){if(e.target===this)closeModal()};
+});
+function setFilter(s){
+  currentFilter=s;document.querySelectorAll('.filter-tab').forEach(function(el){el.classList.toggle('active',el.dataset.s===s)});renderGrid();
+}
+function getFiltered(){
+  var q=document.getElementById('search').value.toLowerCase().replace(/\s/g,'');
+  return PHONES.filter(function(p){
+    if(currentFilter&&getSeries(p)!==currentFilter)return false;
+    if(q){var t=(p.model+p.en+p.soc+p.series).toLowerCase().replace(/\s/g,'');if(t.indexOf(q)===-1)return false}
+    return true;
+  });
+}
+function renderGrid(){
+  var list=getFiltered(),grid=document.getElementById('phoneGrid');
+  document.getElementById('countInfo').textContent='共 '+PHONES.length+' 款机型 · 当前筛选 '+list.length+' 款';
+  grid.innerHTML=list.map(function(p){
+    var sel=selected.indexOf(p.id)!==-1;
+    return '<div class="phone-card '+(sel?'selected':'')+'" onclick="toggleSelect(\''+p.id+'\')"><div class="badge">'+p.series+'</div><h3>'+p.model+'</h3><div class="series-tag">'+p.en+' · '+p.date+'</div><div class="spec-row"><span class="spec-label">处理器</span><span class="spec-value">'+p.soc+'</span></div><div class="spec-row"><span class="spec-label">内存/存储</span><span class="spec-value">'+p.ram+' / '+p.storage+'</span></div><div class="spec-row"><span class="spec-label">屏幕</span><span class="spec-value">'+p.display+'</span></div><div class="spec-row"><span class="spec-label">电池</span><span class="spec-value">'+p.battery+' · '+p.charge+'</span></div><div class="spec-row"><span class="spec-label">后摄</span><span class="spec-value">'+p.rear+'</span></div><button class="specs-btn" onclick="event.stopPropagation();showDetail(\''+p.id+'\')">查看完整参数</button></div>';
+  }).join('');updateCompareBtn();
+}
+function toggleSelect(id){
+  var i=selected.indexOf(id);i>=0?selected.splice(i,1):(selected.length>=2&&selected.shift(),selected.push(id));renderGrid();
+}
+function updateCompareBtn(){document.getElementById('btnCompare').disabled=!(selectedA&&selectedB)}
+function doCompare(){
+  if(!selectedA||!selectedB)return;
+  var pa=PHONES.find(function(p){return p.id===selectedA}),pb=PHONES.find(function(p){return p.id===selectedB});
+  if(!pa||!pb)return;
+  var panel=document.getElementById('comparePanel');panel.classList.add('active');
+  panel.innerHTML='<table class="compare-table"><thead><tr><th>参数</th><th>'+pa.model+'</th><th>'+pb.model+'</th></tr></thead><tbody>'+
+    SPEC_KEYS.map(function(sk){var va=pa[sk.key]||'—',vb=pb[sk.key]||'—',d=va!==vb;return '<tr class="'+(d?'diff-row':'')+'"><td class="label-cell">'+sk.label+'</td><td class="'+(d?'diff':'')+'">'+va+'</td><td class="'+(d?'diff':'')+'">'+vb+'</td></tr>';}).join('')+'</tbody></table>';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearCompare(){
+  selectedA='';selectedB='';
+  if(ssInstances.A)ssInstances.A.clearSelection();if(ssInstances.B)ssInstances.B.clearSelection();
+  document.getElementById('comparePanel').classList.remove('active');document.getElementById('comparePanel').innerHTML='';
+  updateCompareBtn();selected=[];renderGrid();
+}
+function showDetail(id){
+  var p=PHONES.find(function(x){return x.id===id});if(!p)return;
+  var b=document.getElementById('modalBody');
+  b.innerHTML='<h2>'+p.model+' <span style="font-size:14px;color:var(--muted);font-weight:400">'+p.en+'</span></h2><div class="spec-grid">'+
+    SPEC_KEYS.map(function(sk){return '<div class="spec-item"><div class="spec-label">'+sk.label+'</div><div class="spec-value">'+(p[sk.key]||'—')+'</div></div>'}).join('')+'</div>';
+  document.getElementById('detailModal').classList.add('open');
+}
+function closeModal(){document.getElementById('detailModal').classList.remove('open')}
+</script>
+</body>
+</html>
